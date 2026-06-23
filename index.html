@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- 수정 가능: 홈페이지 제목 -->
+    <title>비타민 커피 | 따뜻한 한 잔의 여유</title>
+
+    <style>
+        /* =========================
+       기본 설정
+    ========================= */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: "Pretendard", "Noto Sans KR", sans-serif;
+            background: #faf7f2;
+            color: #3f3127;
+            line-height: 1.6;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1100px;
+            margin: auto;
+        }
+
+        /* =========================
+       상단 메뉴
+    ========================= */
+        header {
+            background: #fffaf5;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+        }
+
+        /* 수정 가능: 로고 */
+        .logo {
+            font-size: 1.6rem;
+            font-weight: bold;
+            color: #8b5e3c;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .logo-img {
+            width: 32px;
+            height: 32px;
+            object-fit: contain;
+            border-radius: 50%;
+        }
+
+        .menu {
+            display: flex;
+            gap: 25px;
+            list-style: none;
+        }
+
+        .menu a {
+            text-decoration: none;
+            color: #5a4636;
+            font-weight: 500;
+        }
+
+        .menu a:hover {
+            color: #b5764b;
+        }
+
+        /* =========================
+       히어로 영역
+    ========================= */
+        .hero {
+            min-height: 80vh;
+            display: flex;
+            align-items: center;
+            text-align: center;
+            background: linear-gradient(rgba(255, 248, 240, 0.9),
+                    rgba(255, 248, 240, 0.9));
+        }
+
+        .hero-content {
+            width: 100%;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            color: #5a3e2b;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 35px;
+            color: #6d5848;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 14px 28px;
+            background: #b5764b;
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            transition: 0.3s;
+        }
+
+        .btn:hover {
+            background: #9b623c;
+            transform: translateY(-2px);
+        }
+
+        /* =========================
+       메뉴 카드
+    ========================= */
+        section {
+            padding: 80px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2rem;
+            margin-bottom: 50px;
+            color: #5a3e2b;
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+        }
+
+        .card {
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+            transition: 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-6px);
+        }
+
+        .card h3 {
+            margin-bottom: 10px;
+            color: #8b5e3c;
+        }
+
+        .price {
+            margin-top: 15px;
+            font-weight: bold;
+            color: #b5764b;
+            font-size: 1.1rem;
+        }
+
+        /* =========================
+       위치 정보
+    ========================= */
+        .info {
+            background: #fff;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+            text-align: center;
+        }
+
+        .info p {
+            margin: 10px 0;
+        }
+
+        /* =========================
+       푸터
+    ========================= */
+        footer {
+            background: #4a3728;
+            color: white;
+            text-align: center;
+            padding: 25px;
+        }
+
+        /* =========================
+       모바일 반응형
+    ========================= */
+        @media(max-width:768px) {
+
+            nav {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .cards {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- =========================
+     상단 메뉴
+========================= -->
+    <header>
+        <div class="container">
+            <nav>
+
+                <!-- 수정 가능: 카페 이름 -->
+                <div class="logo">
+                    <img src="logo.png" alt="비타민 커피 로고" class="logo-img">
+                    비타민 커피
+                </div>
+
+                <ul class="menu">
+                    <li><a href="#home">홈</a></li>
+                    <li><a href="#menu">메뉴</a></li>
+                    <li><a href="#location">위치</a></li>
+                </ul>
+
+            </nav>
+        </div>
+    </header>
+
+    <!-- =========================
+     메인 소개 영역
+========================= -->
+    <section class="hero" id="home">
+        <div class="container">
+            <div class="hero-content">
+
+                <!-- 수정 가능: 대표 문구 -->
+                <h1>하루를 채우는 따뜻한 한 잔</h1>
+
+                <!-- 수정 가능: 소개 문구 -->
+                <p>
+                    비타민 커피는 향긋한 원두와 편안한 공간으로
+                    당신의 일상에 작은 휴식을 선물합니다.
+                </p>
+
+                <a href="#menu" class="btn">메뉴 보기</a>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- =========================
+     인기 메뉴
+========================= -->
+    <section id="menu">
+        <div class="container">
+
+            <h2 class="section-title">인기 메뉴</h2>
+
+            <div class="cards">
+
+                <!-- 메뉴 카드 1 -->
+                <div class="card">
+                    <h3>바닐라 라떼</h3>
+                    <p>부드러운 우유와 달콤한 바닐라의 조화</p>
+                    <div class="price">₩5,500</div>
+                </div>
+
+                <!-- 메뉴 카드 2 -->
+                <div class="card">
+                    <h3>아메리카노</h3>
+                    <p>깊고 깔끔한 풍미를 담은 대표 커피</p>
+                    <div class="price">₩4,000</div>
+                </div>
+
+                <!-- 메뉴 카드 3 -->
+                <div class="card">
+                    <h3>허니 시나몬 라떼</h3>
+                    <p>꿀의 달콤함과 시나몬 향이 어우러진 음료</p>
+                    <div class="price">₩6,000</div>
+                </div>
+
+            </div>
+
+        </div>
+    </section>
+
+    <!-- =========================
+     위치 및 영업시간
+========================= -->
+    <section id="location">
+        <div class="container">
+
+            <h2 class="section-title">매장 안내</h2>
+
+            <div class="info">
+
+                <!-- 수정 가능: 주소 -->
+                <p><strong>📍 위치</strong></p>
+                <p>서울시 어딘가 123, 비타민 커피</p>
+
+                <br>
+
+                <!-- 수정 가능: 영업시간 -->
+                <p><strong>⏰ 영업시간</strong></p>
+                <p>평일 09:00 ~ 21:00</p>
+                <p>주말 10:00 ~ 22:00</p>
+
+            </div>
+
+        </div>
+    </section>
+
+    <!-- =========================
+     푸터
+========================= -->
+    <footer>
+        © 2026 비타민 커피. All Rights Reserved.
+    </footer>
+
+    <script>
+        /*
+        =================================
+        초보자용 JavaScript 예제
+        =================================
+        */
+
+        /* 메뉴 보기 버튼 클릭 시 콘솔 출력 */
+        const menuButton = document.querySelector(".btn");
+
+        menuButton.addEventListener("click", function () {
+            console.log("메뉴 보기 버튼이 클릭되었습니다.");
+        });
+    </script>
+
+</body>
+
+</html>
